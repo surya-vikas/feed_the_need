@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Feed The Need</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header > div:first-child {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 600;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .logo b {
+            color: #06C167;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .line {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        .nav-bar ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-bar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 8px 16px;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .nav-bar ul li a:hover,
+        .nav-bar ul li a.active {
+            background-color: #06C167;
+            color: white;
+        }
+
+        .coverc {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1920&q=80img/p1.jpeg') no-repeat center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-top: 80px;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .coverc h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            font-weight: 700;
+        }
+
+        .coverc p {
+            font-size: 22px;
+            max-width: 700px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+        }
+
+        .title {
+            font-size: 38px;
+            text-align: center;
+            padding: 40px 20px;
+            color: #1e3c72;
+            font-weight: 700;
+        }
+
+        .title u {
+            color: #06C167;
+        }
+
+        .heading {
+            font-size: 38px;
+            text-align: center;
+            color: #1e3c72;
+            margin: 40px 0 20px;
+            font-weight: 700;
+        }
+
+        .para {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 5%;
+        }
+
+        .para p {
+            font-size: 20px;
+            color: #555;
+            line-height: 1.8;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        .story-section {
+            padding: 80px 5%;
+            background-color: white;
+        }
+
+        .story-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .story-text h2 {
+            font-size: 38px;
+            color: #1e3c72;
+            margin-bottom: 25px;
+        }
+
+        .story-text p {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .story-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .stats-section {
+            padding: 60px 5%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+            color: white;
+        }
+
+        .stats-section h2 {
+            font-size: 38px;
+            margin-bottom: 50px;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-box {
+            padding: 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-box h3 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .stat-box p {
+            font-size: 18px;
+        }
+
+        .values-section {
+            padding: 80px 5%;
+            background-color: #f8f9fa;
+        }
+
+        .values-section h2 {
+            font-size: 38px;
+            color: #1e3c72;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .value-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .value-icon {
+            font-size: 48px;
+            color: #06C167;
+            margin-bottom: 20px;
+        }
+
+        .value-card h3 {
+            font-size: 24px;
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .value-card p {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .mission-section {
+            padding: 80px 5%;
+            background-color: white;
+        }
+
+        .mission-section h2 {
+            font-size: 38px;
+            color: #1e3c72;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .mission-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .mission-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid #06C167;
+            transition: all 0.3s ease;
+        }
+
+        .mission-box:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .mission-box h3 {
+            font-size: 24px;
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .mission-box p {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .approach-section {
+            padding: 80px 5%;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+        }
+
+        .approach-section h2 {
+            font-size: 38px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .approach-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background-color: #06C167;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .step h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .step p {
+            font-size: 16px;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        .impact-section {
+            padding: 80px 5%;
+            background-color: #f8f9fa;
+        }
+
+        .impact-section h2 {
+            font-size: 38px;
+            color: #1e3c72;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .impact-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 60px;
+        }
+
+        .impact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .impact-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .impact-card h3 {
+            font-size: 24px;
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .impact-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .impact-card ul li {
+            padding: 10px 0;
+            color: #555;
+            font-size: 16px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .impact-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .impact-card ul li i {
+            color: #06C167;
+            margin-right: 10px;
+        }
+
+        .map {
+            text-align: center;
+            padding: 80px 5%;
+            background-color: white;
+        }
+
+        .map p {
+            font-size: 38px;
+            color: #1e3c72;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .map iframe {
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .cta-section {
+            padding: 80px 5%;
+            background: linear-gradient(135deg, #06C167 0%, #05a557 100%);
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            background-color: white;
+            color: #06C167;
+            padding: 15px 40px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .cta-btn.secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-btn.secondary:hover {
+            background-color: white;
+            color: #06C167;
+        }
+
+        @media (max-width: 767px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-bar {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: #1e3c72;
+                transition: 0.3s;
+                padding-top: 80px;
+            }
+
+            .nav-bar.active {
+                right: 0;
+            }
+
+            .nav-bar ul {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .coverc {
+                height: 350px;
+            }
+
+            .coverc h1 {
+                font-size: 32px;
+            }
+
+            .coverc p {
+                font-size: 16px;
+            }
+
+            .para p {
+                font-size: 16px;
+            }
+
+            #map {
+                height: 200px;
+                width: 300px;
+            }
+
+            .title {
+                font-size: 28px;
+                margin: 10px;
+            }
+
+            .heading,
+            .map p,
+            .values-section h2,
+            .story-text h2,
+            .mission-section h2,
+            .approach-section h2,
+            .impact-section h2 {
+                font-size: 28px;
+            }
+
+            .story-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .cta-section h2 {
+                font-size: 32px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <div class="logo">Feed The <b>Need</b></div>
+            <div class="hamburger">
+                <div class="line"></div>
+                <div class="line"></div>
+                <div class="line"></div>
+            </div>
+            <nav class="nav-bar">
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html" class="active">About Us</a></li>
+                    <li><a href="home.html#impact">Our Impact</a></li>
+                    <li><a href="home.html#how-it-works">How It Works</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="profile.php">Donor Portal</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <script>
+        const hamburger = document.querySelector(".hamburger");
+        hamburger.onclick = function() {
+            const navBar = document.querySelector(".nav-bar");
+            navBar.classList.toggle("active");
+        }
+    </script>
+
+    <section class="coverc">
+        <h1>About Feed The Need</h1>
+        <p>Bridging the gap between food surplus and food scarcity</p>
+    </section>
+
+    <p class="title">"Welcome to <u>Feed The Need</u>"</p>
+
+    <p class="heading">About Us</p>
+
+    <div class="para">
+        <p>We are a team of passionate individuals committed to addressing the issue of food waste in India. Our goal is to create a system that connects food donors with charities and NGOs, while also reducing the environmental impact of food waste.</p>
+        <p>Feed The Need was born from a simple observation: while tons of perfectly good food was being wasted daily, countless people in our communities were going to bed hungry. This paradox inspired us to create a bridge between abundance and need, establishing a comprehensive food recovery network that serves communities across multiple cities.</p>
+    </div>
+
+    <section class="stats-section">
+        <h2>Our Impact in Numbers</h2>
+        <div class="stats-container">
+            <div class="stat-box">
+                <h3>50,000+</h3>
+                <p>Meals Distributed</p>
+            </div>
+            <div class="stat-box">
+                <h3>500+</h3>
+                <p>Partner Organizations</p>
+            </div>
+            <div class="stat-box">
+                <h3>20 Tons</h3>
+                <p>Food Waste Prevented</p>
+            </div>
+            <div class="stat-box">
+                <h3>10,000+</h3>
+                <p>Lives Touched</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="story-section">
+        <div class="story-container">
+            <div class="story-text">
+                <h2>Our Journey</h2>
+                <p>
+                    Our journey began with a realization that food waste is a significant problem in India. According to reports, India is the world's second-largest food producer, yet it also has one of the highest rates of food waste. This waste has a significant impact on the environment, as well as on food security in the country.
+                </p>
+                <p>
+                    What started as a small initiative with local restaurants has grown into a comprehensive food recovery network. We work with hotels, restaurants, corporate cafeterias, catering services, marriage halls, and event venues to rescue surplus food and deliver it to those who need it most within hours of notification.
+                </p>
+                <p>
+                    Today, we're proud to have built a network of dedicated volunteers, partner organizations, and compassionate donors who share our vision of a hunger-free tomorrow where no food goes to waste.
+                </p>
+            </div>
+            <div class="story-image">
+                <img src="img/p1.jpeg" alt="Food distribution volunteers">
+            </div>
+        </div>
+    </section>
+
+    <section class="values-section">
+        <h2>Our Core Values</h2>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fa fa-heart"></i>
+                </div>
+                <h3>Compassion</h3>
+                <p>We believe in treating everyone with dignity and respect, ensuring that food reaches those in need with care and compassion.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fa fa-recycle"></i>
+                </div>
+                <h3>Sustainability</h3>
+                <p>Our commitment to reducing food waste contributes to environmental conservation and promotes sustainable practices.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fa fa-shield"></i>
+                </div>
+                <h3>Integrity</h3>
+                <p>We maintain the highest standards of food safety and transparency in all our operations and partnerships.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fa fa-users"></i>
+                </div>
+                <h3>Community</h3>
+                <p>We build strong partnerships with local organizations to create lasting impact in the communities we serve.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="mission-section">
+        <h2>Our Mission & Approach</h2>
+        <p class="mission-subtitle">
+            Food Donate is committed to creating a sustainable ecosystem that addresses both food insecurity and environmental concerns through innovative solutions and community collaboration.
+        </p>
+        <div class="mission-grid">
+            <div class="mission-box">
+                <h3>Food Recovery</h3>
+                <p>We collect surplus and leftover food from hotels, restaurants, marriage halls, corporate events, and catering services, ensuring edible food doesn't end up in landfills.</p>
+            </div>
+            <div class="mission-box">
+                <h3>Safe Distribution</h3>
+                <p>Our trained volunteers and staff follow strict food safety protocols to collect, transport, and distribute food to verified beneficiaries including shelters, orphanages, and underprivileged communities.</p>
+            </div>
+            <div class="mission-box">
+                <h3>Community Partnership</h3>
+                <p>We work closely with NGOs, community centers, and local organizations to identify those in need and ensure efficient distribution channels that serve the most vulnerable populations.</p>
+            </div>
+            <div class="mission-box">
+                <h3>Environmental Impact</h3>
+                <p>By preventing food waste, we reduce methane emissions from landfills and contribute to a more sustainable future while addressing the urgent issue of hunger in our communities.</p>
+            </div>
+            <div class="mission-box">
+                <h3>Technology-Driven</h3>
+                <p>Our platform connects donors with beneficiaries in real-time, optimizing logistics and ensuring that surplus food reaches hungry individuals within hours of notification.</p>
+            </div>
+            <div class="mission-box">
+                <h3>Awareness & Education</h3>
+                <p>We conduct workshops and awareness programs to educate businesses and individuals about food waste reduction, sustainable practices, and the social responsibility of food donation.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="approach-section">
+        <h2>How We Work</h2>
+        <div class="approach-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Notification</h3>
+                <p>Donors notify us of surplus food through our platform, app, or phone. We respond immediately to every request.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Collection</h3>
+                <p>Our trained volunteers arrive at the location for free pickup, ensuring safe handling of all food items.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Quality Check</h3>
+                <p>We verify food quality and safety standards before proceeding with distribution to beneficiaries.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Distribution</h3>
+                <p>Food is delivered to verified shelters, NGOs, and communities within hours, ensuring freshness and dignity.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="impact-section">
+        <h2>Areas of Impact</h2>
+        <p class="impact-subtitle">Our work extends across multiple dimensions of social and environmental welfare</p>
+        <div class="impact-cards">
+            <div class="impact-card">
+                <h3>Social Impact</h3>
+                <ul>
+                    <li><i class="fa fa-check-circle"></i> Fighting hunger in underserved communities</li>
+                    <li><i class="fa fa-check-circle"></i> Supporting orphanages and shelters</li>
+                    <li><i class="fa fa-check-circle"></i> Empowering vulnerable populations</li>
+                    <li><i class="fa fa-check-circle"></i> Creating awareness about food security</li>
+                </ul>
+            </div>
+            <div class="impact-card">
+                <h3>Environmental Impact</h3>
+                <ul>
+                    <li><i class="fa fa-check-circle"></i> Reducing greenhouse gas emissions</li>
+                    <li><i class="fa fa-check-circle"></i> Preventing landfill waste</li>
+                    <li><i class="fa fa-check-circle"></i> Promoting sustainable practices</li>
+                    <li><i class="fa fa-check-circle"></i> Conserving natural resources</li>
+                </ul>
+            </div>
+            <div class="impact-card">
+                <h3>Economic Impact</h3>
+                <ul>
+                    <li><i class="fa fa-check-circle"></i> Reducing food disposal costs for donors</li>
+                    <li><i class="fa fa-check-circle"></i> Creating volunteer opportunities</li>
+                    <li><i class="fa fa-check-circle"></i> Supporting local NGO operations</li>
+                    <li><i class="fa fa-check-circle"></i> Building sustainable food systems</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <div class="map">
+        <p>Our Location</p>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3930.2518547826976!2d78.14534951744383!3d9.912970000000008!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b00c5077610d357%3A0x69066b558478379a!2sThiagarajar%20College!5e0!3m2!1sen!2sin!4v1677633156837!5m2!1sen!2sin" 
+                width="777" 
+                height="473" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade" 
+                id="map">
+        </iframe>
+    </div>
+
+    <section class="cta-section">
+        <h2>Join Our Movement</h2>
+        <p>Whether you're a restaurant, hotel, catering service, or individual donor, your contribution can help feed those in need and protect our planet. Together, we can make a lasting difference.</p>
+        <div class="cta-buttons">
+            <a href="fooddonateform.php" class="cta-btn">Donate Food Today</a>
+            <a href="contact.html" class="cta-btn secondary">Contact Us</a>
+        </div>
+    </section>
+
+</body>
+</html>

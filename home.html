@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feed The Need - Fighting Hunger, Reducing Waste</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 600;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .logo b {
+            color: #06C167;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .line {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        .nav-bar ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-bar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 8px 16px;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .nav-bar ul li a:hover,
+        .nav-bar ul li a.active {
+            background-color: #06C167;
+            color: white;
+        }
+
+        .banner {
+            margin-top: 80px;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1920&q=80') center/cover;
+            height: 700px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .banner h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            font-weight: 700;
+        }
+
+        .banner p {
+            font-size: 24px;
+            margin-bottom: 40px;
+            max-width: 800px;
+            padding: 0 20px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+            line-height: 1.6;
+        }
+
+        .banner a {
+            background-color: #06C167;
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(6, 193, 103, 0.3);
+        }
+
+        .banner a:hover {
+            background-color: #05a557;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(6, 193, 103, 0.4);
+        }
+
+        .content {
+            padding: 80px 5%;
+            text-align: center;
+            background-color: #f8f9fa;
+        }
+
+        .content h2 {
+            font-size: 38px;
+            color: #1e3c72;
+            margin-bottom: 20px;
+        }
+
+        .content p {
+            font-size: 20px;
+            color: #555;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .stats-section {
+            padding: 60px 5%;
+            background-color: white;
+            text-align: center;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 40px auto 0;
+        }
+
+        .stat-box {
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-box h3 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .stat-box p {
+            font-size: 18px;
+        }
+
+        .photo {
+            padding: 80px 5%;
+            background-color: #f8f9fa;
+        }
+
+        .heading {
+            font-size: 38px;
+            text-align: center;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .subheading {
+            font-size: 24px;
+            text-align: center;
+            color: #555;
+            margin-bottom: 50px;
+        }
+
+        .wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .box {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .box:hover {
+            transform: translateY(-10px);
+        }
+
+        .box img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .deli {
+            padding: 80px 5%;
+            background-color: white;
+            text-align: center;
+        }
+
+        .para {
+            font-size: 22px;
+            color: #555;
+            margin-bottom: 40px;
+        }
+
+        .deli img {
+            max-width: 400px;
+            width: 100%;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .mission-section {
+            padding: 80px 5%;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+        }
+
+        .mission-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .mission-content h2 {
+            font-size: 38px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .mission-box {
+            background-color: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .mission-box h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #06C167;
+        }
+
+        .mission-box p {
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 60px 5% 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto 40px;
+        }
+
+        .footer-left p.about span,
+        .footer-center p span,
+        .footer-right h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #06C167;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .footer-left p.about {
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        .footer-center p {
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+
+        .footer-center a {
+            color: #06C167;
+            text-decoration: none;
+        }
+
+        .social {
+            display: flex;
+            gap: 15px;
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .social li a img {
+            width: 35px;
+            height: 35px;
+            transition: transform 0.3s ease;
+        }
+
+        .social li a:hover img {
+            transform: scale(1.2);
+        }
+
+        .footer-right .menu {
+            margin: 20px 0;
+        }
+
+        .footer-right .menu a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-right .menu a:hover {
+            color: #06C167;
+        }
+
+        .footer-right .name {
+            margin-top: 20px;
+            color: #888;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-bar {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: #1e3c72;
+                transition: 0.3s;
+                padding-top: 80px;
+            }
+
+            .nav-bar.active {
+                right: 0;
+            }
+
+            .nav-bar ul {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .banner h1 {
+                font-size: 32px;
+            }
+
+            .banner p {
+                font-size: 16px;
+            }
+
+            .heading {
+                font-size: 28px;
+            }
+
+            .subheading {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">Feed The <b>Need</b></div>
+            <div class="hamburger">
+                <div class="line"></div>
+                <div class="line"></div>
+                <div class="line"></div>
+            </div>
+            <nav class="nav-bar">
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#impact">Our Impact</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="profile.php">Donor Portal</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <script>
+        const hamburger = document.querySelector(".hamburger");
+        hamburger.onclick = function() {
+            const navBar = document.querySelector(".nav-bar");
+            navBar.classList.toggle("active");
+        }
+    </script>
+
+    <section class="banner" id="home">
+        <h1>Fighting Hunger, Reducing Waste</h1>
+        <p>Join us in our mission to eliminate food waste and feed those in need. Every donation makes a difference.</p>
+        <a href="fooddonateform.php">Donate Food Today</a>
+    </section>
+
+    <div class="content">
+        <h2>Our Vision for a Hunger-Free Tomorrow</h2>
+        <p>
+            "Cutting food waste is a delicious way of saving money, helping to feed the world, and protecting the planet." 
+            We believe that no food should go to waste while people go hungry. Through our comprehensive food recovery program, 
+            we bridge the gap between surplus and scarcity, creating sustainable solutions for food security.
+        </p>
+    </div>
+
+    <div class="stats-section" id="impact">
+        <h2 class="heading">Our Impact in Numbers</h2>
+        <div class="stats-container">
+            <div class="stat-box">
+                <h3>50,000+</h3>
+                <p>Meals Distributed</p>
+            </div>
+            <div class="stat-box">
+                <h3>500+</h3>
+                <p>Partner Organizations</p>
+            </div>
+            <div class="stat-box">
+                <h3>20 Tons</h3>
+                <p>Food Waste Prevented</p>
+            </div>
+            <div class="stat-box">
+                <h3>10,000+</h3>
+                <p>Lives Touched</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="photo">
+        <p class="heading">Our Work in Action</p>
+        <p class="subheading">"Together, we can make a lasting difference in our community."</p>
+        <div class="wrapper">
+            <div class="box"><img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=600" alt="Food distribution to community"></div>
+            <div class="box"><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600" alt="Volunteers packing food"></div>
+            <div class="box"><img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=600" alt="Community meal service"></div>
+        </div>
+    </div>
+
+    <div class="deli" id="how-it-works">
+        <p class="heading">Door-to-Door Pickup Service</p>
+        <p class="para">"Your donation will be immediately collected by our dedicated team and delivered to those who need it most."</p>
+        <img src="img/delivery.gif" alt="Delivery service illustration" onerror="this.style.display='none'">
+        <p style="margin-top: 40px; font-size: 18px; color: #555; max-width: 800px; margin-left: auto; margin-right: auto;">
+            We provide convenient, free pickup services from restaurants, hotels, catering companies, corporate cafeterias, 
+            and event venues. Our trained volunteers collect surplus food safely and deliver it to verified beneficiaries 
+            within hours, ensuring freshness and dignity in every donation.
+        </p>
+    </div>
+
+    <div class="mission-section" id="about">
+        <div class="mission-content">
+            <h2>Our Mission & Approach</h2>
+            <p style="text-align: center; font-size: 18px; margin-bottom: 20px;">
+                Food Donate is committed to creating a sustainable ecosystem that addresses both food insecurity and environmental concerns.
+            </p>
+            <div class="mission-grid">
+                <div class="mission-box">
+                    <h3>Food Recovery</h3>
+                    <p>We collect surplus and leftover food from hotels, restaurants, marriage halls, corporate events, and catering services, ensuring edible food doesn't end up in landfills.</p>
+                </div>
+                <div class="mission-box">
+                    <h3>Safe Distribution</h3>
+                    <p>Our trained volunteers and staff follow strict food safety protocols to collect, transport, and distribute food to verified beneficiaries including shelters, orphanages, and underprivileged communities.</p>
+                </div>
+                <div class="mission-box">
+                    <h3>Community Partnership</h3>
+                    <p>We work closely with NGOs, community centers, and local organizations to identify those in need and ensure efficient distribution channels that serve the most vulnerable populations.</p>
+                </div>
+                <div class="mission-box">
+                    <h3>Environmental Impact</h3>
+                    <p>By preventing food waste, we reduce methane emissions from landfills and contribute to a more sustainable future while addressing the urgent issue of hunger in our communities.</p>
+                </div>
+                <div class="mission-box">
+                    <h3>Technology-Driven</h3>
+                    <p>Our platform connects donors with beneficiaries in real-time, optimizing logistics and ensuring that surplus food reaches hungry individuals within hours of notification.</p>
+                </div>
+                <div class="mission-box">
+                    <h3>Awareness & Education</h3>
+                    <p>We conduct workshops and awareness programs to educate businesses and individuals about food waste reduction, sustainable practices, and the social responsibility of food donation.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer" id="contact">
+        <div class="footer-container">
+            <div class="footer-left">
+                <p class="about">
+                    <span>About Us</span>
+                    Feed The Need is a non-profit organization dedicated to eliminating food waste and combating hunger. 
+                    We collect surplus food from donors such as hotels, restaurants, marriage halls, corporate offices, 
+                    and catering services, and distribute it to those in need. Our mission is to create a sustainable 
+                    bridge between food surplus and food scarcity, ensuring that no one goes hungry while perfectly 
+                    good food goes to waste.
+                </p>
+            </div>
+            <div class="footer-center">
+                <p><span>Contact Information</span></p>
+                <p><i class="fa fa-phone"></i> +91 (000) 0000 0000</p>
+                <p><i class="fa fa-envelope"></i> <a href="mailto:info@fooddonate.org">info@fooddonate.org</a></p>
+                <p><i class="fa fa-map-marker"></i> Hyderabad, Telangana, India</p>
+                <div class="sociallist">
+                    <ul class="social">
+                        <li><a href="https://www.facebook.com/TheAkshayaPatraFoundation/" target="_blank"><img src="facebook.jpg" alt="Facebook"></a></li>
+                        <li><a href="https://twitter.com/globalgiving" target="_blank"><img src="x.jpg" alt="Twitter"></a></li>
+                        <li><a href="https://www.instagram.com/charitism/" target="_blank"><img src="instagram.jpg" alt="Instagram"></a></li>
+                        <li><a href="https://web.whatsapp.com/" target="_blank"><i class="fa fa-whatsapp
+                            " style="font-size:35px;color: #25D366;"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-right">
+                <h2>Feed The <span style="color: #06C167;">Need</span></h2>
+                <p class="menu">
+                    <a href="home.html">Home</a> |
+                    <a href="about.html">About</a> |
+                    <a href="#impact">Impact</a> |
+                    <a href="profile.php">Donor Portal</a> |
+                    <a href="contact.html">Contact</a>
+                </p>
+                <p class="name">Feed The Need © 2024. All rights reserved.</p>
+                <p style="margin-top: 10px; font-size: 12px; color: #888;">
+                    <a href="#" style="color: #888; text-decoration: none;">Privacy Policy</a> | 
+                    <a href="#" style="color: #888; text-decoration: none;">Terms of Service</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

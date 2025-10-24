@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Feed The Need</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 600;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .logo b {
+            color: #06C167;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .line {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        .nav-bar ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-bar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 8px 16px;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .nav-bar ul li a:hover,
+        .nav-bar ul li a.active {
+            background-color: #06C167;
+            color: white;
+        }
+
+        .cover {
+            margin-top: 80px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1920&q=80') center/cover;
+            height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cover h1 {
+            color: white;
+            font-size: 56px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            font-weight: 700;
+        }
+
+        .heading {
+            font-size: 38px;
+            text-align: center;
+            color: #1e3c72;
+            margin: 60px 20px 20px;
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+
+        .contact-section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .contact-form h2 {
+            color: #1e3c72;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .contact-form input[type="text"]:focus,
+        .contact-form input[type="email"]:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #06C167;
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-form input[type="submit"] {
+            background-color: #06C167;
+            color: white;
+            padding: 14px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(6, 193, 103, 0.3);
+        }
+
+        .contact-form input[type="submit"]:hover {
+            background-color: #05a557;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(6, 193, 103, 0.4);
+        }
+
+        .contact-info {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .contact-info h2 {
+            color: #1e3c72;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .info-item:hover {
+            transform: translateX(5px);
+        }
+
+        .info-item i {
+            font-size: 24px;
+            color: #06C167;
+            margin-right: 20px;
+            margin-top: 5px;
+        }
+
+        .info-item div h3 {
+            color: #1e3c72;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .info-item div p {
+            color: #555;
+            font-size: 16px;
+        }
+
+        .info-item div a {
+            color: #06C167;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .info-item div a:hover {
+            color: #05a557;
+        }
+
+        .help-section {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 5%;
+        }
+
+        .help-section h2 {
+            text-align: center;
+            color: #1e3c72;
+            font-size: 38px;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .accordion {
+            background-color: white;
+            color: #333;
+            cursor: pointer;
+            padding: 20px 25px;
+            width: 100%;
+            text-align: left;
+            border: none;
+            outline: none;
+            transition: 0.4s;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .accordion:after {
+            content: '\f107';
+            font-family: FontAwesome;
+            font-size: 20px;
+            color: #06C167;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion.active:after {
+            transform: rotate(180deg);
+        }
+
+        .accordion:hover {
+            background-color: #f8f9fa;
+        }
+
+        .accordion.active {
+            background-color: #06C167;
+            color: white;
+        }
+
+        .accordion.active:after {
+            color: white;
+        }
+
+        .panel {
+            background-color: white;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .panel p {
+            padding: 20px 25px;
+            color: #555;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .panel a {
+            color: #06C167;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .panel a:hover {
+            text-decoration: underline;
+        }
+
+        .panel ol {
+            padding: 10px 25px 20px 50px;
+            color: #555;
+        }
+
+        .panel ol li {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .chatbot-section {
+            background: linear-gradient(135deg, rgba(6, 193, 103, 0.1) 0%, rgba(30, 60, 114, 0.1) 100%);
+            padding: 60px 5%;
+            margin: 80px 0;
+        }
+
+        .chatbot-section h2 {
+            text-align: center;
+            color: #1e3c72;
+            font-size: 38px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .chatbot-section p {
+            text-align: center;
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 40px;
+        }
+
+        .chatbot-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-header i {
+            font-size: 32px;
+        }
+
+        .chat-header h3 {
+            font-size: 22px;
+        }
+
+        .chat {
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+
+        #input {
+            border: none;
+            border-top: 2px solid #e0e0e0;
+            padding: 20px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        #input:focus {
+            outline: none;
+            border-top-color: #06C167;
+        }
+
+        @media (max-width: 968px) {
+            .contact-section {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .cover h1 {
+                font-size: 38px;
+            }
+
+            .heading,
+            .help-section h2,
+            .chatbot-section h2 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-bar {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: #1e3c72;
+                transition: 0.3s;
+                padding-top: 80px;
+            }
+
+            .nav-bar.active {
+                right: 0;
+            }
+
+            .nav-bar ul {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .cover {
+                height: 250px;
+            }
+
+            .cover h1 {
+                font-size: 32px;
+            }
+
+            .contact-form,
+            .contact-info {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">Feed The <b>Need</b></div>
+            <div class="hamburger">
+                <div class="line"></div>
+                <div class="line"></div>
+                <div class="line"></div>
+            </div>
+            <nav class="nav-bar">
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="home.html#impact">Our Impact</a></li>
+                    <li><a href="home.html#how-it-works">How It Works</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                    <li><a href="profile.php">Donor Portal</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <script>
+        const hamburger = document.querySelector(".hamburger");
+        hamburger.onclick = function() {
+            const navBar = document.querySelector(".nav-bar");
+            navBar.classList.toggle("active");
+        }
+    </script>
+
+    <section class="cover">
+        <h1>Get In Touch</h1>
+    </section>
+
+    <p class="heading">Contact Us</p>
+    <p style="text-align: center; color: #555; font-size: 18px; max-width: 800px; margin: 0 auto 40px; padding: 0 20px;">
+        Have questions or want to get involved? We'd love to hear from you. Fill out the form below or reach out through our contact details.
+    </p>
+
+    <div class="contact-section">
+        <div class="contact-form">
+            <h2>Send Us a Message</h2>
+            <form action="feedback.php" method="post">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" required placeholder="Enter your full name">
+
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required placeholder="Enter your email address">
+
+                <label for="message">Your Message *</label>
+                <textarea id="message" name="message" required placeholder="Tell us how we can help you..."></textarea>
+
+                <input type="submit" value="Send Message" name="send">
+            </form>
+        </div>
+
+        <div class="contact-info">
+            <h2>Contact Information</h2>
+            
+            <div class="info-item">
+                <i class="fa fa-envelope"></i>
+                <div>
+                    <h3>Email Us</h3>
+                    <p><a href="mailto:info@feedtheneed.org">info@feedtheneed.org</a></p>
+                    <p><a href="mailto:support@feedtheneed.org">support@feedtheneed.org</a></p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <i class="fa fa-phone"></i>
+                <div>
+                    <h3>Call Us</h3>
+                    <p>+91 (555) 555-5555</p>
+                    <p>+91 (555) 555-5556 (Helpline)</p>
+                    <p style="font-size: 14px; color: #888; margin-top: 5px;">Mon - Sat: 9:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <i class="fa fa-map-marker"></i>
+                <div>
+                    <h3>Visit Us</h3>
+                    <p>Feed The Need Foundation</p>
+                    <p>Thiagarajar College Campus</p>
+                    <p>Hyderabad, Telangana, India</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <i class="fa fa-clock-o"></i>
+                <div>
+                    <h3>Operating Hours</h3>
+                    <p>Monday - Friday: 9:00 AM - 7:00 PM</p>
+                    <p>Saturday: 10:00 AM - 5:00 PM</p>
+                    <p>Sunday: Closed (Emergency: Available)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="chatbot-section">
+        <h2><i class="fa fa-comments"></i> Chat Support</h2>
+        <p>Our AI assistant is here to help you 24/7 with instant answers to your questions</p>
+        
+        <div class="chatbot-container">
+            <div class="chat-header">
+                <i class="fa fa-robot"></i>
+                <div>
+                    <h3>Feed The Need Assistant</h3>
+                    <p style="font-size: 14px; margin: 0;">Online Now</p>
+                </div>
+            </div>
+            <div id="container" class="chat">
+                <div id="messages" class="messages"></div>
+                <input id="input" type="text" placeholder="Type your question here..." autocomplete="off" />
+            </div>
+        </div>
+    </div>
+
+    <div class="help-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <button class="accordion">How do I donate food?</button>
+        <div class="panel">
+            <p><strong>Follow these simple steps to donate:</strong></p>
+            <ol>
+                <li>Click on <a href="fooddonateform.php">"Donate Food"</a> button on the home page</li>
+                <li>Fill in the donation form with details about the food (quantity, type, pickup location)</li>
+                <li>Select your preferred pickup time slot</li>
+                <li>Submit the form and you'll receive a confirmation</li>
+                <li>Our team will arrive at your location to collect the food donation</li>
+            </ol>
+        </div>
+
+        <button class="accordion">How will my donation be used?</button>
+        <div class="panel">
+            <p>Your food donation directly helps combat hunger in our community. We ensure that all donated food is safely collected, properly stored, and distributed to verified beneficiaries including homeless shelters, orphanages, old-age homes, and underprivileged families. Every donation is tracked and you can see the impact through our dashboard. We maintain complete transparency in our operations and provide regular updates on how donations are being utilized to serve those in need.</p>
+        </div>
+
+        <button class="accordion">What types of food can I donate?</button>
+        <div class="panel">
+            <p>We accept the following food items:</p>
+            <ol>
+                <li><strong>Cooked Food:</strong> Fresh, properly prepared meals from restaurants, hotels, events, and homes (within 2 hours of preparation)</li>
+                <li><strong>Packaged Food:</strong> Sealed, unexpired packaged foods, canned goods, and dry goods</li>
+                <li><strong>Fresh Produce:</strong> Fruits, vegetables, and other fresh items in good condition</li>
+                <li><strong>Baked Goods:</strong> Bread, pastries, and other bakery items (fresh, not expired)</li>
+            </ol>
+            <p><strong>Note:</strong> We cannot accept food that is spoiled, expired, or improperly stored.</p>
+        </div>
+
+        <button class="accordion">What should I do if my food donation is near or past its expiration date?</button>
+        <div class="panel">
+            <p>We appreciate your willingness to donate, but to ensure the safety and health of our beneficiaries, we cannot accept food that is near or past its expiration date. Food safety is our top priority. We recommend:</p>
+            <ol>
+                <li>Always check expiration dates before planning a donation</li>
+                <li>For cooked food, donate within 2 hours of preparation</li>
+                <li>For packaged goods, ensure at least 2 weeks remain before expiration</li>
+                <li>Contact us at <a href="mailto:info@feedtheneed.org">info@feedtheneed.org</a> if you have specific questions about food items</li>
+            </ol>
+        </div>
+
+        <button class="accordion">Is there a minimum quantity required for pickup?</button>
+        <div class="panel">
+            <p>We appreciate donations of all sizes! For individual home donors, there is no minimum quantity. For restaurants, hotels, and event venues, we can accommodate any amount of surplus food. However, for logistical efficiency, we recommend donations that can serve at least 10-15 people. If you have a smaller quantity, you can also drop it off at our collection centers. Contact us to find the nearest drop-off location.</p>
+        </div>
+
+        <button class="accordion">How quickly will my donation be picked up?</button>
+        <div class="panel">
+            <p>We understand that food donations are time-sensitive. Our standard response times are:</p>
+            <ol>
+                <li><strong>Same-day pickup:</strong> For donations submitted before 12:00 PM</li>
+                <li><strong>Within 2-4 hours:</strong> For urgent cooked food donations</li>
+                <li><strong>Scheduled pickup:</strong> You can schedule pickups up to 3 days in advance for events or planned donations</li>
+                <li><strong>Emergency pickup:</strong> Available 24/7 for large-scale donations or time-critical situations</li>
+            </ol>
+            <p>Once you submit a donation request, you'll receive a confirmation with the estimated pickup time.</p>
+        </div>
+
+        <button class="accordion">Can I volunteer with Feed The Need?</button>
+        <div class="panel">
+            <p>Absolutely! We welcome volunteers who are passionate about fighting hunger and reducing food waste. Volunteer opportunities include:</p>
+            <ol>
+                <li>Food collection and delivery</li>
+                <li>Sorting and packaging at our distribution centers</li>
+                <li>Event coordination and awareness campaigns</li>
+                <li>Administrative support and data management</li>
+            </ol>
+            <p>To become a volunteer, please visit our <a href="about.html">About Us</a> page or email us at <a href="mailto:volunteer@feedtheneed.org">volunteer@feedtheneed.org</a> with your details and availability.</p>
+        </div>
+    </div>
+
+<script src="chatbot/chatbot.js?v=1.0"></script>
+        <script type="text/javascript" src="chatbot/constants.js"></script>
+    <script type="text/javascript" src="chatbot/speech.js"></script>
+    
+    <script>
+        const acc = document.getElementsByClassName("accordion");
+        for (let i = 0; i < acc.length; i++) {
+            acc[i].addEventListener("click", function() {
+                this.classList.toggle("active");
+                const panel = this.nextElementSibling;
+                if (panel.style.maxHeight) {
+                    panel.style.maxHeight = null;
+                } else {
+                    panel.style.maxHeight = panel.scrollHeight + "px";
+                }
+            });
+        }
+    </script>
+</body>
+</html>
